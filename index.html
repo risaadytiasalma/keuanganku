@@ -113,7 +113,7 @@ function renderSet(){const c=getC();['in','out'].forEach(k=>{$('#c'+(k==='in'?'i
  if(document.activeElement.id!=='su'&&document.activeElement.id!=='sk'){$('#su').value=sh.url||'';$('#sk').value=sh.k||''}}
 function setC(c){save({kind:'cats',id:'cats',in:c.in,out:c.out,ts:Date.now()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(!b)return;const c=getC(),k=b.dataset.cd;if(c[k].length>1){c[k]=c[k].filter(x=>x!==b.dataset.n);setC(c)}});
-[['in','i'],['out','o']].forEach(([k,x])=>{$('#a'+x).onclick=()=>{const n=$('#n'+'c'+x).value.trim(),c=getC();if(!n||c[k].includes(n))return;c[k].push(n);$('#n'+'c'+x).value='';setC(c)}});
+[['in','i'],['out','o']].forEach(([k,x])=>{$('#ac'+x).onclick=()=>{const n=$('#n'+'c'+x).value.trim(),c=getC();if(!n||c[k].includes(n))return;c[k].push(n);$('#n'+'c'+x).value='';setC(c)}});
 const SK='keuanganku.sheet';let sh={},dirty=localStorage.getItem('keuanganku.dirty')==='1',pt=null;try{sh=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
 const msg=t=>{$('#sm').textContent=t};
 function mark(){if(!sh.url)return;dirty=true;try{localStorage.setItem('keuanganku.dirty','1')}catch(e){}clearTimeout(pt);pt=setTimeout(push,1500);msg('Menunggu kirim…')}
